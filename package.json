@@ -1,0 +1,13 @@
+{
+  "name": "retrofy",
+  "version": "2.0.0",
+  "description": "Zero-dependency browser engine that turns images into retro pixel, ASCII and vector art.",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node tests/core.test.js",
+    "start": "python3 -m http.server 8000"
+  },
+  "keywords": ["pixel-art", "dithering", "ascii-art", "svg", "canvas", "retro", "palette", "oklab"],
+  "license": "MIT",
+  "files": ["index.html", "style.css", "script.js", "retrofy-core.js", "worker.js"]
+}
