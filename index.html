@@ -1,132 +1,245 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Retrofy.</title>
-    
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='9' height='9' rx='2.5' fill='%23ececf1'/%3E%3Crect x='13' y='2' width='9' height='9' rx='2.5' fill='%23ececf1' fill-opacity='0.3'/%3E%3Crect x='13' y='13' width='9' height='9' rx='2.5' fill='%236366f1'/%3E%3Crect x='2' y='13' width='9' height='9' rx='2.5' fill='%23ececf1' fill-opacity='0.3'/%3E%3C/svg%3E" />
-    
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Retrofy — Pixel, ASCII &amp; Vector Art Engine</title>
+<meta name="description" content="Turn any image into retro pixel art, ASCII art or scalable SVG in your browser. Game Boy, PICO-8, C64 and CGA palettes with Floyd-Steinberg, Atkinson and Bayer dithering. No upload, no dependencies.">
+<meta name="theme-color" content="#0e0e11">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='9' height='9' rx='2.5' fill='%23ececf1'/%3E%3Crect x='13' y='2' width='9' height='9' rx='2.5' fill='%23ececf1' fill-opacity='0.3'/%3E%3Crect x='13' y='13' width='9' height='9' rx='2.5' fill='%236366f1'/%3E%3Crect x='2' y='13' width='9' height='9' rx='2.5' fill='%23ececf1' fill-opacity='0.3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="app-container">
-        
-        <header class="head panel">
-            <div class="brand">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="2" y="2" width="9" height="9" rx="2.5" fill="var(--text)"/>
-                    <rect x="13" y="2" width="9" height="9" rx="2.5" fill="var(--text)" fill-opacity="0.3"/>
-                    <rect x="13" y="13" width="9" height="9" rx="2.5" fill="var(--accent)"/>
-                    <rect x="2" y="13" width="9" height="9" rx="2.5" fill="var(--text)" fill-opacity="0.3"/>
-                </svg>
-                <div>
-                    <h1>Retrofy<span>.</span></h1>
-                    <p class="subtext">Premium Pixel & Text Engine</p>
-                </div>
+<noscript>
+    <p class="noscript">Retrofy needs JavaScript: every pixel is processed locally in your browser, nothing is uploaded.</p>
+</noscript>
+
+<div class="app-container">
+
+    <header class="head panel">
+        <div class="brand">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                <rect x="2" y="2" width="9" height="9" rx="2.5" fill="var(--text)"/>
+                <rect x="13" y="2" width="9" height="9" rx="2.5" fill="var(--text)" fill-opacity="0.3"/>
+                <rect x="13" y="13" width="9" height="9" rx="2.5" fill="var(--accent)"/>
+                <rect x="2" y="13" width="9" height="9" rx="2.5" fill="var(--text)" fill-opacity="0.3"/>
+            </svg>
+            <div>
+                <h1>Retrofy<span>.</span></h1>
+                <p class="subtext">Pixel · ASCII · Vector engine</p>
             </div>
-            <div class="header-actions">
-                <button id="upload-btn" class="primary">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                    Open Image
-                </button>
-                <input type="file" id="image-upload" accept="image/*" style="display:none;">
-                <button id="webcam-btn">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                    Webcam
-                </button>
-            </div>
-        </header>
-
-        <div class="workspace">
-            <aside class="sidebar panel">
-                
-                <div class="section-title">Color Engine</div>
-                <div class="control-group">
-                    <label>Master Palette</label>
-                    <select id="palette">
-                        <option value="original">Original Colors</option>
-                        <option value="custom">Custom (HEX Codes)</option>
-                        <option value="grayscale">True Grayscale</option>
-                        <option value="pico8">PICO-8 (16 Colors)</option>
-                        <option value="gameboy">Nintendo Gameboy</option>
-                        <option value="cga">DOS CGA</option>
-                        <option value="c64">Commodore 64</option>
-                    </select>
-                    <input type="text" id="custom-hex" placeholder="#ff0000, #00ff00, #0000ff" style="display:none; margin-top:4px;">
-                </div>
-                
-                <div class="control-group">
-                    <div class="control-row"><label>Color Detail</label><span class="val-display" id="val-color">16</span></div>
-                    <input type="range" id="color" min="2" max="64" value="16">
-                </div>
-
-                <div class="control-group">
-                    <label>Dithering Algorithm</label>
-                    <select id="dither-type">
-                        <option value="none">None (Solid Blocks)</option>
-                        <option value="floyd">Floyd-Steinberg (Diffusion)</option>
-                        <option value="atkinson">Atkinson (Mac Classic)</option>
-                        <option value="bayer8">Bayer 8x8 (Retro Grid)</option>
-                    </select>
-                </div>
-
-                <div class="section-title" style="margin-top: 16px;">Render Style</div>
-                <div class="control-group">
-                    <label>Pixel Style</label>
-                    <select id="shape">
-                        <option value="square">Squares (Classic)</option>
-                        <option value="circle">Circles (LEDs)</option>
-                        <option value="diamond">Diamonds</option>
-                        <option value="binary">Binary (0 & 1)</option>
-                        <option value="ascii">ASCII Density (@#=.)</option>
-                        <option value="custom_char">Custom Characters</option>
-                    </select>
-                    <input type="text" id="custom-chars" value="X O" style="display:none; margin-top:4px;">
-                </div>
-
-                <div class="control-group">
-                    <div class="control-row"><label>Resolution (Grid Size)</label><span class="val-display" id="val-res">100px</span></div>
-                    <input type="range" id="res" min="20" max="250" value="100">
-                </div>
-
-                <div class="control-group">
-                    <div class="control-row"><label>Grid Gap</label><span class="val-display" id="val-gap">0px</span></div>
-                    <input type="range" id="gap" min="0" max="8" value="0">
-                </div>
-
-                <div class="section-title" style="margin-top: 16px;">Post-Processing</div>
-                <div class="control-group">
-                    <div class="control-row"><label>Canvas Fill Color</label></div>
-                    <input type="color" id="bg-color" value="#000000">
-                </div>
-
-                <div class="toggle-row">
-                    <label>CRT Scanline Filter</label>
-                    <label class="toggle-switch"><input type="checkbox" id="crt-toggle"><span class="slider"></span></label>
-                </div>
-
-                <div class="btn-row" style="margin-top: 16px;">
-                    <button class="primary" id="download-png">↓ Save PNG</button>
-                    <button class="vector" id="download-svg">↓ Save SVG</button>
-                </div>
-            </aside>
-
-            <main class="stage-panel panel">
-                <div class="canvas-wrapper" id="canvas-wrapper">
-                    <div class="placeholder" id="placeholder">Upload an image to start rendering...</div>
-                    <div id="loading-indicator" style="display: none;">Processing...</div>
-                    <canvas id="output"></canvas>
-                    <div class="zoom-hint">Scroll: Zoom | Drag: Pan | Double-Click: Reset</div>
-                </div>
-                
-                <div class="history-strip" id="history"></div>
-            </main>
         </div>
-    </div>
+        <div class="header-actions">
+            <button type="button" id="upload-btn" class="primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Open image
+            </button>
+            <button type="button" id="webcam-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                Webcam
+            </button>
+        </div>
+    </header>
 
-    <video id="video" style="display: none;" autoplay playsinline></video>
-    <script src="script.js"></script>
+    <div class="workspace">
+
+        <aside class="sidebar panel">
+
+            <div class="section-title">Presets</div>
+            <div class="preset-row" id="presets" role="group" aria-label="Style presets"></div>
+
+            <div class="section-title">Color engine</div>
+
+            <div class="control-group">
+                <label for="palette">Palette</label>
+                <select id="palette">
+                    <option value="original">True color (no palette)</option>
+                    <option value="posterize">RGB posterize</option>
+                    <option value="grayscale">Grayscale</option>
+                    <option value="gameboy">Nintendo Game Boy</option>
+                    <option value="mac">Macintosh 1984 (1-bit)</option>
+                    <option value="pico8">PICO-8 (16 colors)</option>
+                    <option value="c64">Commodore 64</option>
+                    <option value="cga">DOS CGA</option>
+                    <option value="zx">ZX Spectrum</option>
+                    <option value="amber">Amber CRT</option>
+                    <option value="custom">Custom HEX codes</option>
+                </select>
+                <input type="text" id="custom-hex" placeholder="#1d2b53, #ff004d, #ffec27" spellcheck="false" aria-describedby="custom-hex-hint" hidden>
+                <p class="hint" id="custom-hex-hint" hidden></p>
+            </div>
+
+            <div class="control-group">
+                <div class="control-row">
+                    <label for="color">Color detail</label>
+                    <output class="val-display" id="val-color" for="color">16</output>
+                </div>
+                <input type="range" id="color" min="2" max="32" value="16" step="1">
+            </div>
+
+            <div class="section-title">Dithering</div>
+
+            <div class="control-group">
+                <label for="dither-type">Algorithm</label>
+                <select id="dither-type">
+                    <option value="none">None — solid blocks</option>
+                    <option value="floyd">Floyd–Steinberg</option>
+                    <option value="atkinson">Atkinson (Mac classic)</option>
+                    <option value="bayer8">Bayer 8×8 (ordered)</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <div class="control-row">
+                    <label for="dither-strength">Dither strength</label>
+                    <output class="val-display" id="val-dither-strength" for="dither-strength">100%</output>
+                </div>
+                <input type="range" id="dither-strength" min="0" max="200" value="100" step="5">
+            </div>
+
+            <div class="section-title">Image</div>
+
+            <div class="control-group">
+                <div class="control-row">
+                    <label for="brightness">Brightness</label>
+                    <output class="val-display" id="val-brightness" for="brightness">0</output>
+                </div>
+                <input type="range" id="brightness" min="-100" max="100" value="0" step="1">
+            </div>
+
+            <div class="control-group">
+                <div class="control-row">
+                    <label for="contrast">Contrast</label>
+                    <output class="val-display" id="val-contrast" for="contrast">0</output>
+                </div>
+                <input type="range" id="contrast" min="-100" max="100" value="0" step="1">
+            </div>
+
+            <div class="control-group">
+                <div class="control-row">
+                    <label for="gamma">Gamma</label>
+                    <output class="val-display" id="val-gamma" for="gamma">1.00</output>
+                </div>
+                <input type="range" id="gamma" min="0.3" max="2.5" value="1" step="0.05">
+            </div>
+
+            <div class="control-group">
+                <div class="control-row">
+                    <label for="saturation">Saturation</label>
+                    <output class="val-display" id="val-saturation" for="saturation">100%</output>
+                </div>
+                <input type="range" id="saturation" min="0" max="200" value="100" step="5">
+            </div>
+
+            <div class="section-title">Render style</div>
+
+            <div class="control-group">
+                <label for="shape">Pixel style</label>
+                <select id="shape">
+                    <option value="square">Squares (classic)</option>
+                    <option value="circle">Circles (LEDs)</option>
+                    <option value="diamond">Diamonds</option>
+                    <option value="ascii">ASCII density</option>
+                    <option value="blocks">Block shades (░▒▓█)</option>
+                    <option value="binary">Binary (0 &amp; 1)</option>
+                    <option value="custom_char">Custom characters</option>
+                </select>
+                <input type="text" id="custom-chars" value="X O" placeholder="X O  or  ♥ ♦ ♣ ♠" spellcheck="false" hidden>
+            </div>
+
+            <div class="control-group">
+                <div class="control-row">
+                    <label for="res">Resolution</label>
+                    <output class="val-display" id="val-res" for="res">100 px</output>
+                </div>
+                <input type="range" id="res" min="20" max="250" value="100" step="1">
+            </div>
+
+            <div class="control-group">
+                <div class="control-row">
+                    <label for="gap">Grid gap</label>
+                    <output class="val-display" id="val-gap" for="gap">0 px</output>
+                </div>
+                <input type="range" id="gap" min="0" max="8" value="0" step="1">
+            </div>
+
+            <div class="section-title">Post-processing</div>
+
+            <div class="control-group">
+                <label for="bg-color">Background color</label>
+                <input type="color" id="bg-color" value="#000000">
+            </div>
+
+            <div class="toggle-row">
+                <label for="crt-toggle">CRT scanlines</label>
+                <span class="toggle-switch">
+                    <input type="checkbox" id="crt-toggle">
+                    <span class="slider" aria-hidden="true"></span>
+                </span>
+            </div>
+
+            <div class="section-title">Export</div>
+            <div class="btn-row">
+                <button type="button" class="primary" id="download-png" disabled>Save PNG</button>
+                <button type="button" class="vector" id="download-svg" disabled>Save SVG</button>
+                <button type="button" id="copy-text" disabled>Copy text</button>
+                <button type="button" id="download-txt" disabled>Save TXT</button>
+            </div>
+            <button type="button" class="ghost" id="reset-settings">Reset all settings</button>
+        </aside>
+
+        <main class="stage-panel panel">
+            <div class="stage-toolbar">
+                <p class="status" id="status" aria-live="polite">No image loaded</p>
+                <div class="stage-actions">
+                    <button type="button" id="compare-btn" class="chip" aria-pressed="false" disabled>Compare</button>
+                    <button type="button" id="zoom-reset" class="chip" disabled>Fit</button>
+                </div>
+            </div>
+
+            <div class="canvas-wrapper" id="canvas-wrapper">
+                <div class="placeholder" id="placeholder">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <span>Drop an image, paste it (Ctrl+V), or press Open image</span>
+                </div>
+                <div class="canvas-stack" id="canvas-stack">
+                    <canvas id="output" role="img" aria-label="Rendered retro output"></canvas>
+                    <img id="before" alt="" hidden>
+                    <span class="compare-handle" id="compare-handle" hidden aria-hidden="true"></span>
+                </div>
+                <div class="loading" id="loading-indicator" hidden>Processing…</div>
+                <p class="zoom-hint">Scroll to zoom · Drag to pan · Double-click to reset</p>
+                <div class="webcam-overlay" id="webcam-overlay" hidden>
+                    <video id="video" autoplay playsinline muted></video>
+                    <div class="webcam-actions">
+                        <button type="button" class="primary" id="webcam-capture">Capture</button>
+                        <button type="button" id="webcam-cancel">Cancel</button>
+                    </div>
+                </div>
+                <div class="drop-overlay" id="drop-overlay" hidden><span>Drop to open</span></div>
+            </div>
+
+            <div class="compare-bar" id="compare-bar" hidden>
+                <label for="compare-range">Split</label>
+                <input type="range" id="compare-range" min="0" max="100" value="50" step="1">
+            </div>
+
+            <details class="text-output" id="text-output">
+                <summary>Plain-text output (ASCII / TXT)</summary>
+                <pre id="ascii-out" tabindex="0"></pre>
+            </details>
+
+            <div class="history-strip" id="history" aria-label="Render history"></div>
+        </main>
+    </div>
+</div>
+
+<input type="file" id="image-upload" accept="image/*" hidden>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="retrofy-core.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
